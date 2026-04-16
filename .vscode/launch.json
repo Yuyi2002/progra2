@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "LogiUadeApp",
+      "request": "launch",
+      "mainClass": "tp.progra2.logistica.app.LogiUadeApp",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}

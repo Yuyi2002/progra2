@@ -1,0 +1,17 @@
+# Salidas de compilacion
+out/
+build/
+bin/
+
+# Archivos generados por Java y VS Code
+*.class
+.classpath
+.project
+.settings/
+
+# Dependencias locales opcionales
+lib/*.jar
+
+# Archivos del sistema
+Thumbs.db
+.DS_Store

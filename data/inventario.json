@@ -1,0 +1,54 @@
+{
+  "camiones": [
+    "CAM-01",
+    "CAM-02",
+    "CAM-03"
+  ],
+  "paquetes": [
+    {
+      "id": "PK-001",
+      "peso": 12.5,
+      "destino": "Cordoba",
+      "urgente": false,
+      "tipoContenido": "Electronica",
+      "descripcion": "Notebook para sucursal",
+      "valorDeclarado": 1850.0
+    },
+    {
+      "id": "PK-002",
+      "peso": 58.0,
+      "destino": "Rosario",
+      "urgente": false,
+      "tipoContenido": "Fragil",
+      "descripcion": "Vajilla de laboratorio",
+      "nivelCuidado": "muy alto"
+    },
+    {
+      "id": "PK-003",
+      "peso": 9.0,
+      "destino": "Mendoza",
+      "urgente": true,
+      "tipoContenido": "Alimento",
+      "descripcion": "Insumos refrigerados",
+      "fechaVencimiento": "2026-04-25"
+    },
+    {
+      "id": "PK-004",
+      "peso": 23.4,
+      "destino": "Salta",
+      "urgente": false,
+      "tipoContenido": "Electronica",
+      "descripcion": "Tablets para fuerza de ventas",
+      "valorDeclarado": 960.0
+    },
+    {
+      "id": "PK-005",
+      "peso": 4.5,
+      "destino": "Neuquen",
+      "urgente": false,
+      "tipoContenido": "Fragil",
+      "descripcion": "Muestras de vidrio",
+      "nivelCuidado": "alto"
+    }
+  ]
+}
