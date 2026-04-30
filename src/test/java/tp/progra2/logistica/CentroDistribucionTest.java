@@ -44,4 +44,22 @@ class CentroDistribucionTest {
         // Al final ya no deben quedar pendientes.
         assertEquals(0, centro.cantidadPendientes());
     }
+
+    @Test
+    @DisplayName("Debe listar los paquetes pendientes demorados en el centro")
+    void debeListarPaquetesPendientesDemorados() {
+        CentroDistribucion centro = new CentroDistribucion();
+
+        Paquete<Electronica> paqueteRapido = new Paquete<>("P1", 10.0, "Cordoba", false, 10, new Electronica("Mouse", 10.0));
+        Paquete<Electronica> paqueteRetrasado = new Paquete<>("P2", 8.0, "Rosario", false, 45, new Electronica("Router", 20.0));
+        Paquete<Electronica> paqueteMuyRetrasado = new Paquete<>("P3", 5.0, "Mendoza", false, 90, new Electronica("Monitor", 100.0));
+
+        centro.recibirPaquete(paqueteRapido);
+        centro.recibirPaquete(paqueteRetrasado);
+        centro.recibirPaquete(paqueteMuyRetrasado);
+
+        assertEquals(2, centro.listarPaquetesPendientesDemorados().size());
+        assertEquals(paqueteMuyRetrasado, centro.listarPaquetesPendientesDemorados().get(0));
+        assertEquals(paqueteRetrasado, centro.listarPaquetesPendientesDemorados().get(1));
+    }
 }

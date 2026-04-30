@@ -17,11 +17,14 @@ public class Paquete<T extends ContenidoTransportable> {
     // Este campo indica si el envio fue marcado manualmente como urgente.
     private final boolean urgente;
 
+    // Este campo guarda cuántos minutos hace que el paquete ingresó al sistema.
+    private final int minutosIngreso;
+
     // Este campo guarda el contenido real que viaja dentro del paquete.
     private final T contenido;
 
-    // Este constructor crea un paquete completo y valido.
-    public Paquete(String id, double peso, String destino, boolean urgente, T contenido) {
+    // Este constructor crea un paquete completo y valido con lectura de ingreso en minutos.
+    public Paquete(String id, double peso, String destino, boolean urgente, int minutosIngreso, T contenido) {
         // El ID es obligatorio porque la consigna pide un identificador unico.
         if (id == null || id.isBlank()) {
             throw new IllegalArgumentException("El ID del paquete es obligatorio.");
@@ -35,6 +38,11 @@ public class Paquete<T extends ContenidoTransportable> {
         // El destino tambien es obligatorio para el flujo logistico.
         if (destino == null || destino.isBlank()) {
             throw new IllegalArgumentException("El destino del paquete es obligatorio.");
+        }
+
+        // Los minutos de ingreso deben ser no negativos.
+        if (minutosIngreso < 0) {
+            throw new IllegalArgumentException("Los minutos de ingreso deben ser un numero entero no negativo.");
         }
 
         // El contenido no puede ser nulo porque perderiamos el sentido del generico.
@@ -54,8 +62,16 @@ public class Paquete<T extends ContenidoTransportable> {
         // Se guarda si el paquete fue marcado como urgente.
         this.urgente = urgente;
 
+        // Se guarda la cantidad de minutos desde el ingreso al sistema.
+        this.minutosIngreso = minutosIngreso;
+
         // Se guarda el contenido concreto que transporta el paquete.
         this.contenido = contenido;
+    }
+
+    // Este constructor antiguo conserva compatibilidad y asume ingreso reciente.
+    public Paquete(String id, double peso, String destino, boolean urgente, T contenido) {
+        this(id, peso, destino, urgente, 0, contenido);
     }
 
     // Este getter devuelve el ID unico del paquete.
@@ -76,6 +92,11 @@ public class Paquete<T extends ContenidoTransportable> {
     // Este getter devuelve si el paquete fue marcado como urgente.
     public boolean isUrgente() {
         return urgente;
+    }
+
+    // Este getter devuelve los minutos desde el ingreso al sistema.
+    public int getMinutosIngreso() {
+        return minutosIngreso;
     }
 
     // Este getter devuelve el contenido tipado del paquete.
@@ -100,6 +121,8 @@ public class Paquete<T extends ContenidoTransportable> {
                 + destino
                 + "', urgente="
                 + urgente
+                + ", minutosIngreso="
+                + minutosIngreso
                 + ", prioritario="
                 + esPrioritario()
                 + ", contenido="

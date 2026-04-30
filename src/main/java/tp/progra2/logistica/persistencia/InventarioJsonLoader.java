@@ -78,8 +78,20 @@ public class InventarioJsonLoader {
         // Segun el tipo, se construye el contenido concreto.
         ContenidoTransportable contenido = construirContenido(tipoContenido, descripcion, paqueteJson);
 
+        int minutosIngreso = asInt(paqueteJson.getOrDefault("minutosIngreso", 0),
+                "minutosIngreso debe ser un numero entero.");
+
         // Finalmente se crea el paquete generico.
-        return new Paquete<>(id, peso, destino, urgente, contenido);
+        return new Paquete<>(id, peso, destino, urgente, minutosIngreso, contenido);
+    }
+
+    // Este metodo convierte un valor JSON a entero.
+    private int asInt(Object value, String message) {
+        if (!(value instanceof Number numero)) {
+            throw new IllegalArgumentException(message);
+        }
+
+        return numero.intValue();
     }
 
     // Este metodo crea el contenido tipado segun el valor de tipoContenido.

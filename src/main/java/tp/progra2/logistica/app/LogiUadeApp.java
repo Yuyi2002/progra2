@@ -90,18 +90,21 @@ public class LogiUadeApp {
                         procesarSiguienteDelCentro();
                         break;
                     case 9:
-                        cargarRedDesdeJson();
+                        listarPaquetesPendientesDemoradosCentro();
                         break;
                     case 10:
-                        auditarDepositos();
+                        cargarRedDesdeJson();
                         break;
                     case 11:
-                        mostrarDepositosPorNivel();
+                        auditarDepositos();
                         break;
                     case 12:
-                        calcularRutaMinima();
+                        mostrarDepositosPorNivel();
                         break;
                     case 13:
+                        calcularRutaMinima();
+                        break;
+                    case 14:
                         mostrarEstadoDetallado();
                         break;
                     case 0:
@@ -133,11 +136,12 @@ public class LogiUadeApp {
         System.out.println("6. Descargar siguiente paquete de camion");
         System.out.println("7. Ingresar paquete al centro de distribucion");
         System.out.println("8. Procesar siguiente paquete del centro");
-        System.out.println("9. Cargar red de depositos desde JSON");
-        System.out.println("10. Ejecutar auditoria de depositos");
-        System.out.println("11. Mostrar depositos por nivel");
-        System.out.println("12. Calcular ruta minima entre depositos");
-        System.out.println("13. Mostrar estado detallado");
+        System.out.println("9. Listar paquetes pendientes demorados en el centro");
+        System.out.println("10. Cargar red de depositos desde JSON");
+        System.out.println("11. Ejecutar auditoria de depositos");
+        System.out.println("12. Mostrar depositos por nivel");
+        System.out.println("13. Calcular ruta minima entre depositos");
+        System.out.println("14. Mostrar estado detallado");
         System.out.println("0. Salir");
     }
 
@@ -268,6 +272,21 @@ public class LogiUadeApp {
 
         // Se informa que paquete fue seleccionado.
         System.out.println("Paquete procesado por prioridad: " + paquete);
+    }
+
+    // Esta opcion lista los paquetes pendientes demorados en el centro.
+    private void listarPaquetesPendientesDemoradosCentro() {
+        List<Paquete<?>> retrasados = sistema.listarPaquetesPendientesDemoradosCentro();
+
+        if (retrasados.isEmpty()) {
+            System.out.println("No hay paquetes pendientes demorados en el centro.");
+            return;
+        }
+
+        System.out.println("Paquetes pendientes demorados (> 30 min):");
+        for (Paquete<?> paquete : retrasados) {
+            System.out.println(" - " + paquete);
+        }
     }
 
     // Esta opcion carga el archivo de depositos y rutas de ejemplo.

@@ -34,6 +34,9 @@ class JsonLoadersTest {
 
         // El primer paquete del ejemplo no esta marcado como urgente.
         assertFalse(datos.getPaquetes().get(0).isUrgente());
+
+        // El campo minutosIngreso debe haberse cargado desde el JSON.
+        assertEquals(5, datos.getPaquetes().get(0).getMinutosIngreso());
     }
 
     @Test

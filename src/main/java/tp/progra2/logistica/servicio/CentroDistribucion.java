@@ -1,6 +1,8 @@
 package tp.progra2.logistica.servicio;
 
+import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.List;
 
 import tp.progra2.logistica.modelo.Paquete;
 import tp.progra2.logistica.tda.ColaPrioridadBinaria;
@@ -92,5 +94,21 @@ public class CentroDistribucion {
     public int cantidadPendientes() {
         // Se devuelve el tamano actual del heap.
         return cola.tamanio();
+    }
+
+    // Este metodo lista los paquetes que estan pendientes en el centro y demorados.
+    public List<Paquete<?>> listarPaquetesPendientesDemorados() {
+        List<Paquete<?>> resultado = new ArrayList<>();
+
+        for (EntradaCentro entrada : cola.elementos()) {
+            if (entrada.paquete.getMinutosIngreso() > 30) {
+                resultado.add(entrada.paquete);
+            }
+        }
+
+        resultado.sort(Comparator.comparingInt((Paquete<?> paquete) -> paquete.getMinutosIngreso()).reversed()
+                .thenComparing(Paquete::getId));
+
+        return resultado;
     }
 }

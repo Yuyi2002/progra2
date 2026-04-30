@@ -237,4 +237,4 @@ Una buena frase de cierre puede ser:
 
 ## Nota sobre el entorno
 
-El proyecto esta preparado para compilar por linea de comandos con `javac` y para correr pruebas con el jar standalone de JUnit si esta disponible en `lib/`.
+El proyecto esta preparado para compilar por linea de comandos con `javac` y para correr pruebas con el jar standalone de JUnit si esta disponible en holaaaagit  `lib/`.

@@ -10,6 +10,7 @@
       "peso": 12.5,
       "destino": "Cordoba",
       "urgente": false,
+      "minutosIngreso": 5,
       "tipoContenido": "Electronica",
       "descripcion": "Notebook para sucursal",
       "valorDeclarado": 1850.0
@@ -19,6 +20,7 @@
       "peso": 58.0,
       "destino": "Rosario",
       "urgente": false,
+      "minutosIngreso": 62,
       "tipoContenido": "Fragil",
       "descripcion": "Vajilla de laboratorio",
       "nivelCuidado": "muy alto"
@@ -28,6 +30,7 @@
       "peso": 9.0,
       "destino": "Mendoza",
       "urgente": true,
+      "minutosIngreso": 28,
       "tipoContenido": "Alimento",
       "descripcion": "Insumos refrigerados",
       "fechaVencimiento": "2026-04-25"
@@ -37,6 +40,7 @@
       "peso": 23.4,
       "destino": "Salta",
       "urgente": false,
+      "minutosIngreso": 33,
       "tipoContenido": "Electronica",
       "descripcion": "Tablets para fuerza de ventas",
       "valorDeclarado": 960.0
@@ -46,6 +50,7 @@
       "peso": 4.5,
       "destino": "Neuquen",
       "urgente": false,
+      "minutosIngreso": 1,
       "tipoContenido": "Fragil",
       "descripcion": "Muestras de vidrio",
       "nivelCuidado": "alto"

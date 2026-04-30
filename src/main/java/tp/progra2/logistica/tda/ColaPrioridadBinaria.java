@@ -86,6 +86,12 @@ public class ColaPrioridadBinaria<T> {
         return heap.size();
     }
 
+    // Este metodo devuelve una vista de los elementos actualmente en la cola.
+    public List<T> elementos() {
+        // Se devuelve una copia para proteger el heap interno.
+        return List.copyOf(heap);
+    }
+
     // Este metodo privado sube un elemento hasta ubicarlo correctamente.
     private void siftUp(int indice) {
         // Mientras exista padre y el hijo tenga mayor prioridad, se intercambian.

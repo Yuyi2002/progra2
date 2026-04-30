@@ -147,6 +147,11 @@ public class SistemaLogistico {
         return centroDistribucion.procesarSiguientePaquete();
     }
 
+    // Este metodo lista los paquetes pendientes demorados en el centro.
+    public List<Paquete<?>> listarPaquetesPendientesDemoradosCentro() {
+        return centroDistribucion.listarPaquetesPendientesDemorados();
+    }
+
     // Este metodo carga el inventario inicial desde un archivo JSON.
     public DatosInventario cargarInventarioDesdeJson(Path path) throws IOException {
         // Se crea el loader especifico de inventario.
