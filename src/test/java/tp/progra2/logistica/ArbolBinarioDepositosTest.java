@@ -48,6 +48,30 @@ class ArbolBinarioDepositosTest {
     }
 
     @Test
+    @DisplayName("La auditoria debe devolver los depositos pendientes en postorden")
+    void debeAuditarEnPostorden() {
+        // Se crea un ABB donde todos los depositos requieren auditoria.
+        ArbolBinarioDepositos arbol = new ArbolBinarioDepositos();
+
+        arbol.insertar(new Deposito(50, "Central", false, null));
+        arbol.insertar(new Deposito(20, "Cordoba", false, null));
+        arbol.insertar(new Deposito(80, "Rosario", false, null));
+        arbol.insertar(new Deposito(10, "Mendoza", false, null));
+        arbol.insertar(new Deposito(30, "Tucuman", false, null));
+
+        // Se ejecuta la auditoria con fecha fija.
+        List<Deposito> auditados = arbol.auditarDepositosPendientes(LocalDateTime.parse("2026-04-16T12:00:00"));
+
+        // El orden esperado es izquierda, derecha y nodo actual.
+        assertEquals(5, auditados.size());
+        assertEquals(10, auditados.get(0).getId());
+        assertEquals(30, auditados.get(1).getId());
+        assertEquals(20, auditados.get(2).getId());
+        assertEquals(80, auditados.get(3).getId());
+        assertEquals(50, auditados.get(4).getId());
+    }
+
+    @Test
     @DisplayName("El reporte por niveles debe devolver solo los nodos del nivel pedido")
     void debeListarDepositosPorNivel() {
         // Se crea un ABB vacio.

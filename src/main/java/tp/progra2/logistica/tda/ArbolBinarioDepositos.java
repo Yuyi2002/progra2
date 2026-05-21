@@ -15,6 +15,12 @@ public class ArbolBinarioDepositos {
         // Este campo guarda el deposito almacenado en el nodo.
         private final Deposito deposito;
 
+        // Este campo cumple la consigna de auditoria directamente dentro del nodo del ABB.
+        private boolean visitado;
+
+        // Este campo registra la ultima auditoria conocida para este nodo del ABB.
+        private LocalDateTime fechaUltimaAuditoria;
+
         // Este campo apunta al subarbol izquierdo.
         private Nodo izquierdo;
 
@@ -25,6 +31,42 @@ public class ArbolBinarioDepositos {
         private Nodo(Deposito deposito) {
             // Se guarda el deposito recibido.
             this.deposito = deposito;
+
+            // Se copia el estado inicial de auditoria al nodo.
+            this.visitado = deposito.isVisitado();
+
+            // Se copia la fecha inicial de auditoria al nodo.
+            this.fechaUltimaAuditoria = deposito.getFechaUltimaAuditoria();
+        }
+
+        // Este metodo decide si el nodo necesita auditoria segun la regla de 30 dias.
+        private boolean requiereAuditoria(LocalDateTime fechaReferencia) {
+            // Si no hay fecha previa, el deposito debe auditarse.
+            if (fechaUltimaAuditoria == null) {
+                return true;
+            }
+
+            // Se audita si la ultima fecha quedo fuera de los ultimos 30 dias.
+            return fechaUltimaAuditoria.isBefore(fechaReferencia.minusDays(30));
+        }
+
+        // Este metodo marca el nodo y mantiene sincronizado el deposito visible.
+        private void marcarComoVisitado(LocalDateTime fechaAuditoria) {
+            // Se actualiza el estado interno del nodo.
+            this.visitado = true;
+            this.fechaUltimaAuditoria = fechaAuditoria;
+
+            // Se actualiza tambien el objeto de dominio que se muestra en reportes.
+            deposito.marcarComoVisitado(fechaAuditoria);
+        }
+
+        // Este metodo limpia la visita de la corrida actual en el nodo y en el deposito.
+        private void limpiarVisitaActual() {
+            // Se actualiza el estado interno del nodo.
+            this.visitado = false;
+
+            // Se actualiza tambien el objeto de dominio que se muestra en reportes.
+            deposito.limpiarVisitaActual();
         }
     }
 
@@ -131,14 +173,14 @@ public class ArbolBinarioDepositos {
         auditarEnPostOrden(actual.derecho, fechaReferencia, auditados);
 
         // Si el deposito requiere auditoria, se marca y se agrega al resultado.
-        if (actual.deposito.requiereAuditoria(fechaReferencia)) {
-            actual.deposito.marcarComoVisitado(fechaReferencia);
+        if (actual.requiereAuditoria(fechaReferencia)) {
+            actual.marcarComoVisitado(fechaReferencia);
             auditados.add(actual.deposito);
             return;
         }
 
         // Si no requiere auditoria ahora, se limpia la marca de visita actual.
-        actual.deposito.limpiarVisitaActual();
+        actual.limpiarVisitaActual();
     }
 
     // Este metodo devuelve todos los depositos ubicados en un nivel especifico.

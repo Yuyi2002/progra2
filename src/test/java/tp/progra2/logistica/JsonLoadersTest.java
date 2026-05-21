@@ -2,8 +2,10 @@ package tp.progra2.logistica;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 
 import org.junit.jupiter.api.DisplayName;
@@ -53,5 +55,45 @@ class JsonLoadersTest {
 
         // Deben recuperarse todas las rutas declaradas.
         assertEquals(7, datos.getRutas().size());
+    }
+
+    @Test
+    @DisplayName("El loader de red debe aceptar la estructura sugerida por el enunciado")
+    void debeCargarRedLogisticaConFormatoDelEnunciado() throws IOException {
+        // Se crea un archivo temporal con los alias del PDF: depositos con tilde, auditado y conexiones.
+        Path archivoTemporal = Files.createTempFile("red-logistica-consigna", ".json");
+
+        try {
+            Files.writeString(archivoTemporal, """
+                    {
+                      "dep\\u00f3sitos": [
+                        {
+                          "id": 50,
+                          "nombre": "Hub Central Buenos Aires",
+                          "auditado": true,
+                          "conexiones": [20]
+                        },
+                        {
+                          "id": 20,
+                          "nombre": "Deposito Cordoba",
+                          "auditado": false,
+                          "conexiones": [50]
+                        }
+                      ]
+                    }
+                    """);
+
+            RedLogisticaJsonLoader loader = new RedLogisticaJsonLoader();
+            DatosRedLogistica datos = loader.cargar(archivoTemporal);
+
+            assertEquals(2, datos.getDepositos().size());
+            assertTrue(datos.getDepositos().get(0).isVisitado());
+            assertEquals(1, datos.getRutas().size());
+            assertEquals(50, datos.getRutas().get(0).getOrigen());
+            assertEquals(20, datos.getRutas().get(0).getDestino());
+            assertEquals(1.0, datos.getRutas().get(0).getDistanciaKm());
+        } finally {
+            Files.deleteIfExists(archivoTemporal);
+        }
     }
 }

@@ -1,6 +1,7 @@
 package tp.progra2.logistica;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.DisplayName;
@@ -42,5 +43,23 @@ class GrafoDepositosTest {
         assertEquals(50, resultado.getCamino().get(0));
         assertEquals(80, resultado.getCamino().get(1));
         assertEquals(30, resultado.getCamino().get(2));
+    }
+
+    @Test
+    @DisplayName("Dijkstra debe informar cuando no existe camino entre depositos")
+    void debeInformarRutaInexistente() {
+        // Se crea un grafo con dos componentes desconectados.
+        GrafoDepositos grafo = new GrafoDepositos();
+
+        grafo.agregarDeposito(10);
+        grafo.agregarDeposito(20);
+        grafo.agregarDeposito(30);
+        grafo.conectarBidireccional(10, 20, 5.0);
+
+        // Se intenta llegar a un deposito que no tiene conexion con el origen.
+        ResultadoRutaMinima resultado = grafo.calcularRutaMinima(10, 30);
+
+        assertFalse(resultado.isEncontrada());
+        assertTrue(resultado.getCamino().isEmpty());
     }
 }

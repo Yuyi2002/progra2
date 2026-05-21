@@ -165,14 +165,21 @@ Si tenes que hacer una exposicion corta, este es un buen orden:
 
 ## Complejidades importantes
 
-- Carga en camion: `O(1)`
-- Deshacer carga en camion: `O(1)`
-- Encolar en centro de distribucion: `O(log n)`
-- Procesar siguiente paquete prioritario: `O(log n)`
-- Buscar deposito en ABB balanceado: `O(log n)` promedio
-- Insertar deposito en ABB balanceado: `O(log n)` promedio
-- Reporte por niveles: `O(n)`
-- Ruta minima con Dijkstra: `O((V + E) log V)` usando heap
+| Operacion principal | Tiempo | Espacio auxiliar | Motivo |
+| --- | --- | --- | --- |
+| Registrar paquete en inventario | `O(1)` promedio | `O(1)` | Usa `LinkedHashMap` por ID. |
+| Buscar paquete por ID | `O(1)` promedio | `O(1)` | Consulta directa en `LinkedHashMap`. |
+| Cargar paquete en camion | `O(1)` | `O(1)` | Apila en el tope de `PilaEnlazada`. |
+| Deshacer ultima carga de camion | `O(1)` | `O(1)` | Desapila el tope. |
+| Descargar siguiente paquete de camion | `O(1)` | `O(1)` | Sigue la politica LIFO. |
+| Encolar en centro de distribucion | `O(log n)` | `O(1)` | Inserta y reacomoda el heap binario. |
+| Procesar siguiente paquete prioritario | `O(log n)` | `O(1)` | Quita la raiz y restaura el heap. |
+| Listar pendientes demorados | `O(n log n)` | `O(n)` | Filtra pendientes y ordena el resultado. |
+| Insertar deposito en ABB | `O(log n)` promedio, `O(n)` peor caso | `O(h)` | Recorre la altura `h` del arbol por recursion. |
+| Buscar deposito en ABB | `O(log n)` promedio, `O(n)` peor caso | `O(h)` | Baja por una rama segun el ID. |
+| Auditoria postorden | `O(n)` | `O(h)` | Visita todos los nodos y usa pila recursiva. |
+| Reporte por niveles | `O(n)` | `O(h)` | Recorre el arbol hasta el nivel pedido. |
+| Ruta minima con Dijkstra | `O((V + E) log V)` | `O(V + E)` | Usa lista de adyacencia, mapas y heap. |
 
 ## Preguntas que te pueden hacer
 
@@ -233,8 +240,8 @@ Mas tecnicas:
 
 Una buena frase de cierre puede ser:
 
-"En conclusion, el trabajo no se resolvio con estructuras elegidas al azar. Cada parte del problema se asocio con una estructura especifica segun su comportamiento: pila para LIFO, cola de prioridad para urgencias, ABB para depositos y grafo para rutas. Eso permite justificar tanto el diseño como la eficiencia."
+"En conclusion, el trabajo no se resolvio con estructuras elegidas al azar. Cada parte del problema se asocio con una estructura especifica segun su comportamiento: pila para LIFO, cola de prioridad para urgencias, ABB para depositos y grafo para rutas. Eso permite justificar tanto el disenio como la eficiencia."
 
 ## Nota sobre el entorno
 
-El proyecto esta preparado para compilar por linea de comandos con `javac` y para correr pruebas con el jar standalone de JUnit si esta disponible en holaaaagit  `lib/`.
+El proyecto esta preparado para compilar por linea de comandos con `javac` y para correr pruebas con el jar standalone de JUnit si esta disponible en `lib/`.
